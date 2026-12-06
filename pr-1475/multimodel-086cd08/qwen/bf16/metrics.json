@@ -1,0 +1,121 @@
+{
+  "variant": "bf16",
+  "cli_args": [
+    "qwen_image",
+    "--model-path",
+    "/models/qwen",
+    "--sampling-config",
+    "H=1024,W=1024,steps=50,seed=1729",
+    "--warmup",
+    "1"
+  ],
+  "package_file": "/snapshot/cache_dit/__init__.py",
+  "package_source_sha256": "07b05cd15243954f3f17039dafc5ffeb4d70e48639be5151876c30002e7b348e",
+  "source_hashes": {
+    "cli/generate.py": "a83b16d6ba92e5f2ae6fa0c63a19398b0427c0b1c41d30dbb766a6a6569f562b"
+  },
+  "setup_s": 43.831239430001006,
+  "setup_peak_allocated_bytes": 57758024704,
+  "warmup_s": 23.276846799999475,
+  "median_inference_s": 24.043795114965178,
+  "peak_allocated_bytes": 61412490240,
+  "operator_counts": {},
+  "samples": [
+    {
+      "case": 0,
+      "repeat": 0,
+      "seed": 1729,
+      "prompt": "A red bicycle next to a blue door in warm afternoon light, documentary photograph.",
+      "inference_s": 22.11042414000258,
+      "peak_allocated_bytes": 61412483072
+    },
+    {
+      "case": 1,
+      "repeat": 0,
+      "seed": 1730,
+      "prompt": "Three small ceramic bowls on a white table, still life, soft reflected light.",
+      "inference_s": 22.465807989938185,
+      "peak_allocated_bytes": 61412483072
+    },
+    {
+      "case": 2,
+      "repeat": 0,
+      "seed": 1731,
+      "prompt": "A lighthouse on a rocky coast at dawn, fine watercolor on textured paper.",
+      "inference_s": 23.504532649880275,
+      "peak_allocated_bytes": 61412490240
+    },
+    {
+      "case": 3,
+      "repeat": 0,
+      "seed": 1732,
+      "prompt": "Portrait of an elderly gardener holding a sunflower, natural skin detail.",
+      "inference_s": 23.967902509961277,
+      "peak_allocated_bytes": 61412475904
+    },
+    {
+      "case": 0,
+      "repeat": 1,
+      "seed": 1729,
+      "prompt": "A red bicycle next to a blue door in warm afternoon light, documentary photograph.",
+      "inference_s": 23.96795891993679,
+      "peak_allocated_bytes": 61412483072
+    },
+    {
+      "case": 1,
+      "repeat": 1,
+      "seed": 1730,
+      "prompt": "Three small ceramic bowls on a white table, still life, soft reflected light.",
+      "inference_s": 24.024405939970165,
+      "peak_allocated_bytes": 61412483072
+    },
+    {
+      "case": 2,
+      "repeat": 1,
+      "seed": 1731,
+      "prompt": "A lighthouse on a rocky coast at dawn, fine watercolor on textured paper.",
+      "inference_s": 24.07529763993807,
+      "peak_allocated_bytes": 61412490240
+    },
+    {
+      "case": 3,
+      "repeat": 1,
+      "seed": 1732,
+      "prompt": "Portrait of an elderly gardener holding a sunflower, natural skin detail.",
+      "inference_s": 24.06318428996019,
+      "peak_allocated_bytes": 61412475904
+    },
+    {
+      "case": 0,
+      "repeat": 2,
+      "seed": 1729,
+      "prompt": "A red bicycle next to a blue door in warm afternoon light, documentary photograph.",
+      "inference_s": 24.063377710059285,
+      "peak_allocated_bytes": 61412483072
+    },
+    {
+      "case": 1,
+      "repeat": 2,
+      "seed": 1730,
+      "prompt": "Three small ceramic bowls on a white table, still life, soft reflected light.",
+      "inference_s": 24.074582000030205,
+      "peak_allocated_bytes": 61412483072
+    },
+    {
+      "case": 2,
+      "repeat": 2,
+      "seed": 1731,
+      "prompt": "A lighthouse on a rocky coast at dawn, fine watercolor on textured paper.",
+      "inference_s": 24.07387398998253,
+      "peak_allocated_bytes": 61412490240
+    },
+    {
+      "case": 3,
+      "repeat": 2,
+      "seed": 1732,
+      "prompt": "Portrait of an elderly gardener holding a sunflower, natural skin detail.",
+      "inference_s": 24.076992640038952,
+      "peak_allocated_bytes": 61412475904
+    }
+  ]
+}
