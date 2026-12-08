@@ -59,6 +59,14 @@ def main():
   if "--compile" in arm and not mindiesd_compile_available():
     parser.error("compiled arms require MindieSDBackend on Ascend")
 
+  package_file = Path(cache_dit.__file__).resolve()
+  source_files = ("cli/compile.py", "cli/optimize.py", "compile/utils.py")
+  source_sha256 = {
+    name: hashlib.sha256((package_file.parent / name).read_bytes()).hexdigest()
+    for name in source_files
+  }
+  versions = {name: importlib.metadata.version(name) for name in PACKAGES}
+
   cli_args = [
     options.model,
     "--model-path",
@@ -130,8 +138,6 @@ def main():
           print(json.dumps({"phase": phase, **row}), flush=True)
 
     times = [row["inference_s"] for row in samples]
-    package_file = Path(cache_dit.__file__).resolve()
-    source_files = ("cli/compile.py", "cli/optimize.py", "compile/utils.py")
     metrics = {
       "arm": options.arm,
       "model": args.model,
@@ -139,15 +145,9 @@ def main():
       "pipeline": type(model.pipe).__name__,
       "device": platform.get_device_name(),
       "cache_dit_source": str(package_file),
-      "source_sha256": {
-        name: hashlib.sha256((package_file.parent / name).read_bytes()).hexdigest()
-        for name in source_files
-      },
+      "source_sha256": source_sha256,
       "cache_dit_version": cache_dit.__version__,
-      "versions": {
-        name: importlib.metadata.version(name)
-        for name in PACKAGES
-      },
+      "versions": versions,
       "height": options.height,
       "width": options.width,
       "steps": options.steps,

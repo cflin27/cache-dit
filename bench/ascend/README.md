@@ -49,6 +49,7 @@ rewrite counts and fused operations. A message saying
 the backend was selected does not prove that an operator pattern matched. An
 independent NPU profile can confirm a fused operator executed when compiler logs
 are inconclusive. Keep these diagnostic timings out of the formal comparison.
-Use an additional fresh-process run with the arm order reversed to check that
-timing direction is stable. Treat cold-start costs and steady-state latency
+For a reversed-order repeat, change the arm list to `both compile dbcache baseline`
+and use a fresh output root such as `.tmp/ascend-compile-reverse`. Check that the
+timing direction is stable, and treat cold-start costs and steady-state latency
 as separate observations.
