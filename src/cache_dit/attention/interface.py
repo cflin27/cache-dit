@@ -22,8 +22,8 @@ def _iter_attention_backend_targets(pipe_or_adapter: Any):
 
   transformer = getattr(pipe_or_adapter, "transformer", None)
   transformer_2 = getattr(pipe_or_adapter, "transformer_2", None)
-  if transformer is None and transformer_2 is None:
-    yield pipe_or_adapter
+  if transformer is None:
+    yield transformer_2 if transformer_2 is not None else pipe_or_adapter
     return
 
   targets = transformer if isinstance(transformer, list) else [transformer]
