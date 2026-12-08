@@ -19,7 +19,10 @@ order effects. Compare emitted videos at the same frame rate, dimensions,
 and frame count. Compute PSNR on the emitted frame arrays before encoding.
 
 Repeat separately with `--trace-routing` and new output directories to
-report calls to the instrumented attention entry points and their shapes.
+report forward counts for the high- and low-noise denoisers and the shapes
+and call counts for each instrumented attention entry point. Check that both
+`transformer` and `transformer_2` appear for the full A14B checkpoint. The runner
+fails if an executed denoiser has no instrumented attention calls.
 Capture a separate device profile before making a kernel-level claim.
 Trace runs do not emit latency samples. A MindIE-SD runtime can map an
 explicit Laser request to fused attention based on hardware and shape, so

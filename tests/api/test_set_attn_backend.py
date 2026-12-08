@@ -1,8 +1,10 @@
-import torch
+from types import SimpleNamespace
 
-import cache_dit.caching as caching
+import pytest
+import torch
 from diffusers.models.modeling_utils import ModelMixin
 
+from cache_dit import caching
 from cache_dit.attention import set_attn_backend
 from cache_dit.attention.backends.register import _AttnBackend
 
@@ -48,6 +50,21 @@ def test_set_attn_backend_uses_diffusers_api_when_available():
   set_attn_backend(module, _AttnBackend.NATIVE.value)
 
   assert module.backends == [_AttnBackend.NATIVE.value]
+
+
+@pytest.mark.parametrize("primary", ["present", "absent", "shared"])
+def test_set_attn_backend_applies_to_both_denoising_transformers(primary):
+  secondary = _DummyDiffusersModule()
+  transformer = secondary if primary == "shared" else _DummyDiffusersModule()
+  pipe = SimpleNamespace(
+    transformer=transformer if primary != "absent" else None,
+    transformer_2=secondary,
+  )
+
+  set_attn_backend(pipe, _AttnBackend.NATIVE.value)
+
+  assert secondary.backends == [_AttnBackend.NATIVE.value]
+  assert transformer.backends == ([] if primary == "absent" else [_AttnBackend.NATIVE.value])
 
 
 def test_set_attn_backend_is_noop_when_backend_is_none():

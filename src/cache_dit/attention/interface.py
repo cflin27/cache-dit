@@ -14,24 +14,22 @@ def _iter_attention_backend_targets(pipe_or_adapter: Any):
 
   This helper intentionally relies on duck typing instead of importing cache-dit's
   `BlockAdapter` type, which keeps `cache_dit.attention` free of caching-layer import
-  cycles while still handling pipeline-like objects that expose a `transformer`
-  attribute.
+  cycles while supporting pipelines with a second denoising transformer.
 
   :param pipe_or_adapter: Pipeline-like, adapter-like, or module-like object.
   :returns: An iterator of concrete modules that should receive backend updates.
   """
 
   transformer = getattr(pipe_or_adapter, "transformer", None)
-  if transformer is None:
+  transformer_2 = getattr(pipe_or_adapter, "transformer_2", None)
+  if transformer is None and transformer_2 is None:
     yield pipe_or_adapter
     return
 
-  if isinstance(transformer, list):
-    for module in transformer:
-      yield module
-    return
-
-  yield transformer
+  targets = transformer if isinstance(transformer, list) else [transformer]
+  yield from targets
+  if transformer_2 is not None and all(transformer_2 is not target for target in targets):
+    yield transformer_2
 
 
 def _set_attn_backend_impl(

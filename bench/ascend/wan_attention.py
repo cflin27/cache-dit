@@ -89,6 +89,18 @@ def main():
       versions[name] = None
 
   calls = Counter()
+  forwards = Counter()
+  attention_stage = ""
+  hooks = []
+
+  def record_stage(name):
+
+    def before_forward(module, inputs):
+      nonlocal attention_stage
+      attention_stage = name
+      forwards[name] += 1
+
+    return before_forward
 
   def track(module, name, label):
     original = getattr(module, name)
@@ -98,7 +110,7 @@ def main():
       query = args[0] if args else kwargs["query"]
       key = args[1] if len(args) >= 2 else kwargs["key"]
       shape = (tuple(query.shape), tuple(key.shape), str(query.dtype))
-      calls[(label, shape)] += 1
+      calls[(attention_stage, label, shape)] += 1
       return output
 
     setattr(module, name, counted)
@@ -116,6 +128,11 @@ def main():
   measurements = []
   try:
     model.setup()
+    if options.trace_routing:
+      for name in ("transformer", "transformer_2"):
+        transformer = getattr(model.pipe, name, None)
+        if transformer is not None:
+          hooks.append(transformer.register_forward_pre_hook(record_stage(name)))
     if not options.trace_routing:
       model.infer(seed=1729)
       platform.synchronize()
@@ -139,6 +156,8 @@ def main():
         frame_shape = frames.shape
       del output
   finally:
+    for hook in hooks:
+      hook.remove()
     if model.pipe is not None:
       model.close()
 
@@ -169,17 +188,22 @@ def main():
     frame_shape,
     "runs":
     measurements,
+    "transformer_forwards":
+    dict(forwards),
     "operator_calls": [{
+      "stage": stage,
       "op": op,
       "q": q,
       "k": k,
       "dtype": dtype,
       "count": count
-    } for (op, (q, k, dtype)), count in sorted(calls.items())],
+    } for (stage, op, (q, k, dtype)), count in sorted(calls.items())],
   }
   (options.output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
-  if options.trace_routing and not calls:
-    raise RuntimeError("No instrumented attention calls were observed")
+  if options.trace_routing:
+    stages_with_attention = {stage for stage, _, _ in calls if stage}
+    if not forwards or set(forwards) != stages_with_attention:
+      raise RuntimeError("An executed denoising stage had no instrumented attention calls")
 
 
 if __name__ == "__main__":
