@@ -1,0 +1,27 @@
+# Wan 2.2 attention on Ascend
+
+This benchmark compares the two existing Cache-DiT attention backends on
+Wan2.2-T2V-A14B-Diffusers. On a single idle Ascend NPU, use the same
+checkpoint, runtime, prompt, seed, and sampling settings. DBCache, compile,
+and quantization are disabled.
+
+Run each backend in a fresh process and use a new output directory.
+
+```bash
+python bench/ascend/wan_attention.py "$WAN_WEIGHTS" _native_npu out/native
+python bench/ascend/wan_attention.py "$WAN_WEIGHTS" _mindiesd_laser out/mindiesd
+```
+
+Each output contains a decoded video, device-synchronized request times
+excluding video encoding, and per-request peak currently allocated device
+memory after resetting allocator peaks. Run again in reverse order to check
+order effects. Compare emitted videos at the same frame rate, dimensions,
+and frame count.
+
+Repeat separately with `--trace-routing` and new output directories to
+report which hardware operator entry points executed and for which shapes.
+Trace runs do not emit latency samples. A MindIE-SD runtime can map an
+explicit Laser request to fused attention based on hardware and shape, so
+classify the result by the measured operator calls. Record image digest,
+package versions, checkpoint revision, device family, and tested Git SHA
+alongside the raw metrics.
