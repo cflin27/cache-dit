@@ -32,6 +32,12 @@ def main():
     parser.error("--repeat must be positive")
   if options.output.exists():
     parser.error("output must be a new directory")
+  if not options.model_revision.strip() or not options.source_revision.strip():
+    parser.error("model and source revisions must be non-empty")
+  model_index = options.model_path / "model_index.json"
+  if not model_index.is_file():
+    parser.error("model_path must contain a Diffusers model_index.json")
+  model_index_hash = hashlib.sha256(model_index.read_bytes()).hexdigest()
 
   import numpy as np
 
@@ -89,7 +95,8 @@ def main():
 
     def counted(*args, **kwargs):
       output = original(*args, **kwargs)
-      query, key = args[:2] if len(args) >= 2 else (kwargs["query"], kwargs["key"])
+      query = args[0] if args else kwargs["query"]
+      key = args[1] if len(args) >= 2 else kwargs["key"]
       shape = (tuple(query.shape), tuple(key.shape), str(query.dtype))
       calls[(label, shape)] += 1
       return output
@@ -143,7 +150,7 @@ def main():
     "model_revision":
     options.model_revision,
     "model_index_sha256":
-    hashlib.sha256((options.model_path / "model_index.json").read_bytes()).hexdigest(),
+    model_index_hash,
     "source_revision":
     options.source_revision,
     "source":
