@@ -1,6 +1,7 @@
 """Compare existing Ascend attention backends on Wan 2.2 text-to-video."""
 
 import argparse
+import hashlib
 import importlib
 import importlib.metadata
 import json
@@ -20,7 +21,9 @@ def main():
   parser.add_argument("--width", type=int, default=832)
   parser.add_argument("--frames", type=int, default=49)
   parser.add_argument("--steps", type=int, default=12)
-  parser.add_argument("--repeat", type=int, default=3)
+  parser.add_argument("--repeat", type=int, default=5)
+  parser.add_argument("--model-revision", required=True)
+  parser.add_argument("--source-revision", required=True)
   parser.add_argument("--trace-routing",
                       action="store_true",
                       help="Count operator calls separately from timing.")
@@ -29,6 +32,8 @@ def main():
     parser.error("--repeat must be positive")
   if options.output.exists():
     parser.error("output must be a new directory")
+
+  import numpy as np
 
   import cache_dit
   from cache_dit.cli.entrypoint import get_base_args, maybe_postprocess_args
@@ -57,15 +62,34 @@ def main():
     str(media),
   ])
   args = maybe_postprocess_args(resolve_selector(cli, args))
+  if args.cache or args.compile or args.quantize or args.parallel_type:
+    parser.error("expected eager, unquantized inference without caching or parallelism")
   model = ModelRegistry.get_model(args, args.model)
+  config = {
+    "cache": args.cache,
+    "compile": args.compile,
+    "quantize": args.quantize,
+    "parallel_type": args.parallel_type,
+    "model_dtype": str(model.init_config.torch_dtype),
+    "cpu_offload": args.cpu_offload,
+    "sequential_cpu_offload": args.sequential_cpu_offload,
+    "module_layerwise_cpu_offload": args.module_layerwise_cpu_offload,
+  }
+  versions = {}
+  for name in ("torch", "torch-npu", "diffusers", "mindiesd"):
+    try:
+      versions[name] = importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+      versions[name] = None
 
   calls = Counter()
 
   def track(module, name, label):
     original = getattr(module, name)
 
-    def counted(query, key, value, *args, **kwargs):
-      output = original(query, key, value, *args, **kwargs)
+    def counted(*args, **kwargs):
+      output = original(*args, **kwargs)
+      query, key = args[:2] if len(args) >= 2 else (kwargs["query"], kwargs["key"])
       shape = (tuple(query.shape), tuple(key.shape), str(query.dtype))
       calls[(label, shape)] += 1
       return output
@@ -78,7 +102,7 @@ def main():
     if options.backend == "_mindiesd_laser":
       mindie_fas = importlib.import_module("mindiesd.layers.flash_attn.fused_attn_score")
       mindie_ops = importlib.import_module("mindiesd.layers._custom_ops")
-      track(mindie_fas.torch_npu, "npu_fusion_attention", "mindiesd_fusion_attention")
+      track(mindie_fas.torch_npu, "npu_fusion_attention", "torch_npu_fusion_attention")
       track(mindie_ops, "laser_attention", "mindiesd_laser_attention")
 
   options.output.mkdir(parents=True)
@@ -101,32 +125,41 @@ def main():
       if i == 0:
         video = model.output_from_output(output)
         video.save(args)
-        frame_count = len(video.video)
+        frames = np.asarray(video.video)
+        if frames.ndim != 4 or frames.shape[-1] not in (3, 4):
+          raise RuntimeError(f"Unexpected decoded frame shape: {frames.shape}")
+        np.save(options.output / "frames.npy", frames)
+        frame_shape = frames.shape
       del output
   finally:
     if model.pipe is not None:
       model.close()
 
-  packages = ["torch", "torch-npu", "diffusers", "mindiesd"]
   metrics = {
     "requested_backend":
     options.backend,
+    "mode":
+    "routing" if options.trace_routing else "timing",
     "model_revision":
-    options.model_path.name,
+    options.model_revision,
+    "model_index_sha256":
+    hashlib.sha256((options.model_path / "model_index.json").read_bytes()).hexdigest(),
+    "source_revision":
+    options.source_revision,
     "source":
     str(Path(cache_dit.__file__).resolve()),
     "device":
     platform.get_device_name(),
-    "versions": {
-      name: importlib.metadata.version(name)
-      for name in packages
-    },
+    "versions":
+    versions,
+    "config":
+    config,
     "prompt":
     PROMPT,
     "sampling":
     sampling,
-    "actual_frames":
-    frame_count,
+    "decoded_frame_shape":
+    frame_shape,
     "runs":
     measurements,
     "operator_calls": [{
@@ -138,6 +171,8 @@ def main():
     } for (op, (q, k, dtype)), count in sorted(calls.items())],
   }
   (options.output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+  if options.trace_routing and not calls:
+    raise RuntimeError("No instrumented attention calls were observed")
 
 
 if __name__ == "__main__":

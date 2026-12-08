@@ -8,18 +8,19 @@ and quantization are disabled.
 Run each backend in a fresh process and use a new output directory.
 
 ```bash
-python bench/ascend/wan_attention.py "$WAN_WEIGHTS" _native_npu out/native
-python bench/ascend/wan_attention.py "$WAN_WEIGHTS" _mindiesd_laser out/mindiesd
+python bench/ascend/wan_attention.py "$WAN_WEIGHTS" _native_npu out/native --model-revision "$WAN_REV" --source-revision "$CDIT_SHA"
+python bench/ascend/wan_attention.py "$WAN_WEIGHTS" _mindiesd_laser out/mindiesd --model-revision "$WAN_REV" --source-revision "$CDIT_SHA"
 ```
 
-Each output contains a decoded video, device-synchronized request times
+Each output contains an encoded video, its decoded frames before encoding, device-synchronized request times
 excluding video encoding, and per-request peak currently allocated device
 memory after resetting allocator peaks. Run again in reverse order to check
 order effects. Compare emitted videos at the same frame rate, dimensions,
-and frame count.
+and frame count. Compute PSNR on the emitted frame arrays before encoding.
 
 Repeat separately with `--trace-routing` and new output directories to
-report which hardware operator entry points executed and for which shapes.
+report calls to the instrumented attention entry points and their shapes.
+Capture a separate device profile before making a kernel-level claim.
 Trace runs do not emit latency samples. A MindIE-SD runtime can map an
 explicit Laser request to fused attention based on hardware and shape, so
 classify the result by the measured operator calls. Record image digest,
