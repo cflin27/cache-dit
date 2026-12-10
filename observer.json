@@ -1,0 +1,142 @@
+[
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.ff_context.linear_out",
+    "rel_err": 0.05211311823582962,
+    "cos": 0.9986415330129315,
+    "out_amax": 65.5,
+    "in_outlier": 49.27955627441406,
+    "w_rel_err": null,
+    "n": 12582912
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.ff.linear_out",
+    "rel_err": 0.028006536239050122,
+    "cos": 0.9996081821509781,
+    "out_amax": 14.5,
+    "in_outlier": 31.213589191436768,
+    "w_rel_err": null,
+    "n": 100663296
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "single_transformer_blocks.0.attn.to_out",
+    "rel_err": 0.026481525254458228,
+    "cos": 0.9996498366955485,
+    "out_amax": 84.0,
+    "in_outlier": 23.52504539489746,
+    "w_rel_err": null,
+    "n": 113246208
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_out.0",
+    "rel_err": 0.021693925035835317,
+    "cos": 0.9997646442286323,
+    "out_amax": 55.0,
+    "in_outlier": 9.264198303222656,
+    "w_rel_err": null,
+    "n": 100663296
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "single_transformer_blocks.0.attn.to_qkv_mlp_proj",
+    "rel_err": 0.01730778853555098,
+    "cos": 0.9998502532353419,
+    "out_amax": 93.5,
+    "in_outlier": 14.617043256759644,
+    "w_rel_err": null,
+    "n": 1019215872
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_add_out",
+    "rel_err": 0.013381651812452352,
+    "cos": 0.9999107584663488,
+    "out_amax": 149.0,
+    "in_outlier": 10.414798021316528,
+    "w_rel_err": null,
+    "n": 12582912
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_v",
+    "rel_err": 0.012786911572824817,
+    "cos": 0.9999182446750813,
+    "out_amax": 71.0,
+    "in_outlier": 24.24446725845337,
+    "w_rel_err": null,
+    "n": 100663296
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.ff_context.linear_in",
+    "rel_err": 0.012120762587697556,
+    "cos": 0.9999265456876283,
+    "out_amax": 16.25,
+    "in_outlier": 11.518892049789429,
+    "w_rel_err": null,
+    "n": 75497472
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.ff.linear_in",
+    "rel_err": 0.011868228607437224,
+    "cos": 0.9999296217681574,
+    "out_amax": 11.9375,
+    "in_outlier": 13.793071508407593,
+    "w_rel_err": null,
+    "n": 603979776
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_k",
+    "rel_err": 0.009382940797365404,
+    "cos": 0.999956024860681,
+    "out_amax": 144.0,
+    "in_outlier": 24.24446725845337,
+    "w_rel_err": null,
+    "n": 100663296
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_q",
+    "rel_err": 0.009089183584795645,
+    "cos": 0.9999587240093227,
+    "out_amax": 149.0,
+    "in_outlier": 24.24446725845337,
+    "w_rel_err": null,
+    "n": 100663296
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.attn.add_v_proj",
+    "rel_err": 0.008635461901131628,
+    "cos": 0.9999630440716862,
+    "out_amax": 42.25,
+    "in_outlier": 8.153446555137634,
+    "w_rel_err": null,
+    "n": 12582912
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.attn.add_k_proj",
+    "rel_err": 0.005558452743613252,
+    "cos": 0.999984558150659,
+    "out_amax": 141.0,
+    "in_outlier": 8.153446555137634,
+    "w_rel_err": null,
+    "n": 12582912
+  },
+  {
+    "model": "Flux2Transformer2DModel",
+    "name": "transformer_blocks.0.attn.add_q_proj",
+    "rel_err": 0.005517056578936138,
+    "cos": 0.9999848197435867,
+    "out_amax": 105.0,
+    "in_outlier": 8.153446555137634,
+    "w_rel_err": null,
+    "n": 12582912
+  }
+]
