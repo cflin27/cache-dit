@@ -1,0 +1,26 @@
+{
+  "still-life": {
+    "width": 512,
+    "height": 512,
+    "rgb_identical": false,
+    "psnr_db": 32.04910789600997,
+    "ssim": 0.9684911434011699,
+    "prompt": "Studio product photograph of a glossy green teapot, a lemon and a folded linen napkin on a pale terracotta counter, soft shadows"
+  },
+  "interior": {
+    "width": 768,
+    "height": 1024,
+    "rgb_identical": false,
+    "psnr_db": 26.729310400206316,
+    "ssim": 0.9232222946745982,
+    "prompt": "An indoor conservatory with tall arched windows, tropical ferns, an empty reading chair and rain on the glass, architectural photography"
+  },
+  "landscape": {
+    "width": 1024,
+    "height": 768,
+    "rgb_identical": false,
+    "psnr_db": 24.236304946714537,
+    "ssim": 0.9005834078164269,
+    "prompt": "Panoramic watercolor of a snow-covered mountain village reflected in a blue lake, small red cottages, dawn mist"
+  }
+}
