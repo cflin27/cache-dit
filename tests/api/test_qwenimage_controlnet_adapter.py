@@ -60,6 +60,7 @@ def test_controlnet_patch_matches_diffusers():
   (False, False),
   (True, False),
   (False, True),
+  (True, True),
 ])
 @torch.inference_mode()
 def test_controlnet_residuals_survive_cache_adapter(allow_hits, preinstalled_hooks):
@@ -97,7 +98,7 @@ def test_controlnet_residuals_survive_cache_adapter(allow_hits, preinstalled_hoo
     cache_config=DBCacheConfig(
       Fn_compute_blocks=1,
       Bn_compute_blocks=0,
-      max_warmup_steps=1 if allow_hits else 4,
+      max_warmup_steps=1,
       num_inference_steps=4,
       residual_diff_threshold=0.08,
       enable_separate_cfg=False,
