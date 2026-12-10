@@ -56,9 +56,13 @@ def test_controlnet_patch_matches_diffusers():
   torch.testing.assert_close(patched(*bound.args, **bound.kwargs)[0], expected, atol=0, rtol=0)
 
 
-@pytest.mark.parametrize("allow_hits", [False, True])
+@pytest.mark.parametrize("allow_hits,preinstalled_hooks", [
+  (False, False),
+  (True, False),
+  (False, True),
+])
 @torch.inference_mode()
-def test_controlnet_residuals_survive_cache_adapter(allow_hits):
+def test_controlnet_residuals_survive_cache_adapter(allow_hits, preinstalled_hooks):
 
   class QwenImageControlNetFixture(QwenImageControlNetInpaintPipeline):
 
@@ -75,6 +79,19 @@ def test_controlnet_residuals_survive_cache_adapter(allow_hits):
     transformer=copy.deepcopy(reference),
     controlnet=None,
   )
+  hook_calls = []
+  if preinstalled_hooks:
+    hooks = pytest.importorskip("accelerate.hooks")
+
+    class RecordingHook(hooks.ModelHook):
+
+      def pre_forward(self, module, *args, **kwargs):
+        hook_calls.append(module)
+        return args, kwargs
+
+    hooks.add_hook_to_module(pipe.transformer, RecordingHook())
+    hooks.add_hook_to_module(pipe.transformer.transformer_blocks[0], RecordingHook())
+
   cache_dit.enable_cache(
     pipe,
     cache_config=DBCacheConfig(
@@ -99,3 +116,6 @@ def test_controlnet_residuals_survive_cache_adapter(allow_hits):
     torch.testing.assert_close(got, want)
   stats = cache_dit.summary(pipe.transformer, logging=False)[0]
   assert bool(stats.cached_steps) is allow_hits
+  if preinstalled_hooks:
+    assert hook_calls.count(pipe.transformer) == 4
+    assert hook_calls.count(pipe.transformer.transformer_blocks[0]) == 4

@@ -20,6 +20,15 @@ logger = init_logger(__name__)
 _CONTROLNET_RESIDUALS = "_cache_dit_controlnet_residuals"
 
 
+def _forward_slot(module):
+  hook = getattr(module, "_hf_hook", None)
+  # A real Accelerate hook calls _old_forward from its wrapper. Cache-DiT
+  # also uses that slot when installing cache around a hooked transformer.
+  if hasattr(hook, "pre_forward") and hasattr(module, "_old_forward"):
+    return "_old_forward"
+  return "forward"
+
+
 class QwenImageControlNetPatchFunctor(PatchFunctor):
 
   def _apply(
@@ -29,7 +38,9 @@ class QwenImageControlNetPatchFunctor(PatchFunctor):
   ) -> QwenImageTransformer2DModel:
 
     blocks = transformer.transformer_blocks
-    forward_signature = inspect.signature(transformer.forward)
+    transformer_slot = _forward_slot(transformer)
+    transformer_forward = getattr(transformer, transformer_slot)
+    forward_signature = inspect.signature(transformer_forward)
     # Diffusers 0.36's checkpoint path doesn't forward joint attention kwargs.
     # Keep its existing block loop, and delegate mask and RoPE handling on
     # versions with the newer forward contract.
@@ -38,20 +49,21 @@ class QwenImageControlNetPatchFunctor(PatchFunctor):
       assert isinstance(block, QwenImageTransformerBlock)
       block._index_block = index
       block._num_blocks = len(blocks)
+      block_slot = _forward_slot(block)
       if use_legacy_forward:
-        block.forward = __patch_block_forward__.__get__(block)
+        setattr(block, block_slot, __patch_block_forward__.__get__(block))
       else:
-        block._controlnet_original_forward = block.forward
-        block.forward = _controlnet_block_forward.__get__(block)
+        block._controlnet_original_forward = getattr(block, block_slot)
+        setattr(block, block_slot, _controlnet_block_forward.__get__(block))
 
     if use_legacy_forward:
-      transformer.forward = __patch_transformer_forward__.__get__(transformer)
+      setattr(transformer, transformer_slot, __patch_transformer_forward__.__get__(transformer))
     else:
-      transformer._controlnet_original_forward = transformer.forward
+      transformer._controlnet_original_forward = transformer_forward
       transformer._controlnet_forward_signature = forward_signature
       transformer._controlnet_attention_index = list(
         forward_signature.parameters).index("attention_kwargs")
-      transformer.forward = _controlnet_transformer_forward.__get__(transformer)
+      setattr(transformer, transformer_slot, _controlnet_transformer_forward.__get__(transformer))
     transformer._is_patched = True
 
     return transformer
