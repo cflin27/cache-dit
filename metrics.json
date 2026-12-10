@@ -1,0 +1,20 @@
+{
+  "portrait": {
+    "width": 768,
+    "height": 1024,
+    "rgb_identical": true,
+    "psnr_db": null,
+    "ssim": 1.0
+  },
+  "square": {
+    "width": 1024,
+    "height": 1024,
+    "rgb_identical": false,
+    "psnr_db": 39.65369549893677,
+    "ssim": 0.9905499169099258
+  },
+  "landscape": {
+    "width": 1024,
+    "height": 640
+  }
+}
