@@ -1,0 +1,72 @@
+[
+  {
+    "model": "QwenImage21Transformer2DModel",
+    "name": "transformer_blocks.0.img_mlp.proj",
+    "rel_err": 0.051057302720701116,
+    "cos": 0.9986988602274253,
+    "out_amax": 9.25,
+    "in_outlier": 54.284106219256365,
+    "w_rel_err": null,
+    "n": 1019633664
+  },
+  {
+    "model": "QwenImage21Transformer2DModel",
+    "name": "transformer_blocks.0.img_mlp.gate_layer",
+    "rel_err": 0.041777480798781935,
+    "cos": 0.9991284471281223,
+    "out_amax": 11.1875,
+    "in_outlier": 56.099005290440154,
+    "w_rel_err": null,
+    "n": 1057382400
+  },
+  {
+    "model": "QwenImage21Transformer2DModel",
+    "name": "transformer_blocks.0.img_mlp.out",
+    "rel_err": 0.021821370498895536,
+    "cos": 0.9997725961973059,
+    "out_amax": 1640.0,
+    "in_outlier": 58.465846591525604,
+    "w_rel_err": null,
+    "n": 339877888
+  },
+  {
+    "model": "QwenImage21Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_v",
+    "rel_err": 0.01610435586030751,
+    "cos": 0.9998703818499194,
+    "out_amax": 57.0,
+    "in_outlier": 20.727144990648544,
+    "w_rel_err": null,
+    "n": 352460800
+  },
+  {
+    "model": "QwenImage21Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_k",
+    "rel_err": 0.00696159000243655,
+    "cos": 0.9999758067783872,
+    "out_amax": 178.0,
+    "in_outlier": 20.727144990648544,
+    "w_rel_err": null,
+    "n": 352460800
+  },
+  {
+    "model": "QwenImage21Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_q",
+    "rel_err": 0.005512210207307235,
+    "cos": 0.9999848063376473,
+    "out_amax": 228.0,
+    "in_outlier": 20.727144990648544,
+    "w_rel_err": null,
+    "n": 352460800
+  },
+  {
+    "model": "QwenImage21Transformer2DModel",
+    "name": "transformer_blocks.0.attn.to_out.0",
+    "rel_err": 0.0036175455898253706,
+    "cos": 0.9999945211828465,
+    "out_amax": 472.0,
+    "in_outlier": 18.142710413251603,
+    "w_rel_err": null,
+    "n": 352460800
+  }
+]
