@@ -1,0 +1,474 @@
+{
+  "environment": {
+    "torch": "2.10.0+cpu",
+    "torch-npu": "2.10.0.post7",
+    "diffusers": "0.42.0",
+    "mindiesd": "3.2.0",
+    "ray": "2.48.0",
+    "transformers": "5.19.0",
+    "sha": "fe46a5b28418b6f7aa153c90180e7ddefe49e1d0",
+    "card": "Ascend950DT_9572"
+  },
+  "seed": 1729,
+  "steps": 4,
+  "cases": [
+    {
+      "name": "teapot",
+      "size": [
+        512,
+        512
+      ],
+      "images": [
+        "teapot.jpg"
+      ],
+      "prompt": "Change the teapot to glossy cobalt blue. Keep the objects and composition."
+    },
+    {
+      "name": "valley",
+      "size": [
+        768,
+        512
+      ],
+      "images": [
+        "valley.jpg"
+      ],
+      "prompt": "Turn this mountain village into a snowy winter landscape at sunset."
+    },
+    {
+      "name": "pair",
+      "size": [
+        640,
+        640
+      ],
+      "images": [
+        "teapot.jpg",
+        "room.jpg"
+      ],
+      "prompt": "Place the teapot from the first image on a table in the conservatory from the second image."
+    }
+  ],
+  "metrics": {
+    "teapot": {
+      "bf16": {
+        "http_vs_comfy": {
+          "identical": true
+        }
+      },
+      "int8": {
+        "http_vs_comfy": {
+          "identical": true
+        }
+      },
+      "quantization": {
+        "identical": false,
+        "psnr_db": 46.12,
+        "ssim": 0.996,
+        "mae": 0.807
+      },
+      "comfy_quantization": {
+        "identical": false,
+        "psnr_db": 46.12,
+        "ssim": 0.996,
+        "mae": 0.807
+      }
+    },
+    "valley": {
+      "bf16": {
+        "http_vs_comfy": {
+          "identical": true
+        }
+      },
+      "int8": {
+        "http_vs_comfy": {
+          "identical": true
+        }
+      },
+      "quantization": {
+        "identical": false,
+        "psnr_db": 36.73,
+        "ssim": 0.9895,
+        "mae": 1.969
+      },
+      "comfy_quantization": {
+        "identical": false,
+        "psnr_db": 36.73,
+        "ssim": 0.9895,
+        "mae": 1.969
+      }
+    },
+    "pair": {
+      "bf16": {
+        "http_vs_comfy": {
+          "identical": true
+        },
+        "replace_input_0": {
+          "identical": false,
+          "psnr_db": 20.75,
+          "ssim": 0.8578,
+          "mae": 9.89
+        },
+        "replace_input_1": {
+          "identical": false,
+          "psnr_db": 9.15,
+          "ssim": 0.0998,
+          "mae": 70.762
+        }
+      },
+      "int8": {
+        "http_vs_comfy": {
+          "identical": true
+        },
+        "replace_input_0": {
+          "identical": false,
+          "psnr_db": 20.49,
+          "ssim": 0.8499,
+          "mae": 10.523
+        },
+        "replace_input_1": {
+          "identical": false,
+          "psnr_db": 9.06,
+          "ssim": 0.1008,
+          "mae": 71.795
+        }
+      },
+      "quantization": {
+        "identical": false,
+        "psnr_db": 28.35,
+        "ssim": 0.9603,
+        "mae": 3.208
+      },
+      "comfy_quantization": {
+        "identical": false,
+        "psnr_db": 28.35,
+        "ssim": 0.9603,
+        "mae": 3.208
+      }
+    }
+  },
+  "http": {
+    "bf16": {
+      "startup": 52.57159467996098,
+      "records": [
+        {
+          "case": "teapot",
+          "index": 0,
+          "http": 200,
+          "seconds": 1.9772087200544775,
+          "infer": 1.828,
+          "rgb": "1255afb34172152f88a3ee625150c43bd1693d14734cefd62a66d22c5708bc9a"
+        },
+        {
+          "case": "valley",
+          "index": 0,
+          "http": 200,
+          "seconds": 3.3143160298932344,
+          "infer": 3.086,
+          "rgb": "596b121f89ea263ee11141bf719e8035622fa1c2776a92c2eee4600130609c98"
+        },
+        {
+          "case": "pair",
+          "index": 0,
+          "http": 200,
+          "seconds": 5.811122799990699,
+          "infer": 5.638,
+          "rgb": "f143f511bd495869884ec094901227371dd97b888a3cbe188958c63a918f0e84"
+        },
+        {
+          "case": "teapot",
+          "index": 1,
+          "http": 200,
+          "seconds": 2.9260689299553633,
+          "infer": 2.78,
+          "rgb": "1255afb34172152f88a3ee625150c43bd1693d14734cefd62a66d22c5708bc9a"
+        },
+        {
+          "case": "valley",
+          "index": 1,
+          "http": 200,
+          "seconds": 0.7306910699699074,
+          "infer": 0.503,
+          "rgb": "596b121f89ea263ee11141bf719e8035622fa1c2776a92c2eee4600130609c98"
+        },
+        {
+          "case": "pair",
+          "index": 1,
+          "http": 200,
+          "seconds": 0.9433371000923216,
+          "infer": 0.772,
+          "rgb": "f143f511bd495869884ec094901227371dd97b888a3cbe188958c63a918f0e84"
+        },
+        {
+          "case": "teapot",
+          "index": 2,
+          "http": 200,
+          "seconds": 0.5105457198806107,
+          "infer": 0.364,
+          "rgb": "1255afb34172152f88a3ee625150c43bd1693d14734cefd62a66d22c5708bc9a"
+        },
+        {
+          "case": "valley",
+          "index": 2,
+          "http": 200,
+          "seconds": 0.7292793500237167,
+          "infer": 0.499,
+          "rgb": "596b121f89ea263ee11141bf719e8035622fa1c2776a92c2eee4600130609c98"
+        },
+        {
+          "case": "pair",
+          "index": 2,
+          "http": 200,
+          "seconds": 0.9610773699823767,
+          "infer": 0.79,
+          "rgb": "f143f511bd495869884ec094901227371dd97b888a3cbe188958c63a918f0e84"
+        }
+      ]
+    },
+    "int8": {
+      "startup": 43.05976903019473,
+      "records": [
+        {
+          "case": "teapot",
+          "index": 0,
+          "http": 200,
+          "seconds": 0.43225772003643215,
+          "infer": 0.286,
+          "rgb": "6d851cfa99d8ec4587b0762b5b1af66962bde88e98d599f6cabe3550612d7c28"
+        },
+        {
+          "case": "valley",
+          "index": 0,
+          "http": 200,
+          "seconds": 0.618629870004952,
+          "infer": 0.392,
+          "rgb": "8bdadaeb5940ecf3c766f3305a8207a04491db283bbe01998e704018a2f836ca"
+        },
+        {
+          "case": "pair",
+          "index": 0,
+          "http": 200,
+          "seconds": 0.7935877700801939,
+          "infer": 0.621,
+          "rgb": "00d2f6aa000a8948a0f60fd01c6b57e446569a3c398105fcd504577a7d3f133b"
+        },
+        {
+          "case": "teapot",
+          "index": 1,
+          "http": 200,
+          "seconds": 0.42664144979789853,
+          "infer": 0.281,
+          "rgb": "6d851cfa99d8ec4587b0762b5b1af66962bde88e98d599f6cabe3550612d7c28"
+        },
+        {
+          "case": "valley",
+          "index": 1,
+          "http": 200,
+          "seconds": 0.6215809499844909,
+          "infer": 0.396,
+          "rgb": "8bdadaeb5940ecf3c766f3305a8207a04491db283bbe01998e704018a2f836ca"
+        },
+        {
+          "case": "pair",
+          "index": 1,
+          "http": 200,
+          "seconds": 0.7947274399921298,
+          "infer": 0.622,
+          "rgb": "00d2f6aa000a8948a0f60fd01c6b57e446569a3c398105fcd504577a7d3f133b"
+        },
+        {
+          "case": "teapot",
+          "index": 2,
+          "http": 200,
+          "seconds": 0.43563355994410813,
+          "infer": 0.288,
+          "rgb": "6d851cfa99d8ec4587b0762b5b1af66962bde88e98d599f6cabe3550612d7c28"
+        },
+        {
+          "case": "valley",
+          "index": 2,
+          "http": 200,
+          "seconds": 0.6251412299461663,
+          "infer": 0.397,
+          "rgb": "8bdadaeb5940ecf3c766f3305a8207a04491db283bbe01998e704018a2f836ca"
+        },
+        {
+          "case": "pair",
+          "index": 2,
+          "http": 200,
+          "seconds": 0.8001688600052148,
+          "infer": 0.629,
+          "rgb": "00d2f6aa000a8948a0f60fd01c6b57e446569a3c398105fcd504577a7d3f133b"
+        }
+      ]
+    }
+  },
+  "offline": {
+    "teapot": {
+      "input": "teapot.jpg",
+      "ray_vs_native": {
+        "bf16": {
+          "identical": true
+        },
+        "int8": {
+          "identical": true
+        }
+      },
+      "quantization": {
+        "ray": {
+          "identical": false,
+          "psnr_db": 46.12,
+          "ssim": 0.996,
+          "mae": 0.807
+        },
+        "native": {
+          "identical": false,
+          "psnr_db": 46.12,
+          "ssim": 0.996,
+          "mae": 0.807
+        }
+      }
+    },
+    "pair": {
+      "input": "same teapot.jpg and room.jpg as HTTP and ComfyUI, staged under the two offline demo filenames",
+      "ray_vs_native": {
+        "bf16": {
+          "identical": true
+        },
+        "int8": {
+          "identical": true
+        }
+      },
+      "quantization": {
+        "ray": {
+          "identical": false,
+          "psnr_db": 28.35,
+          "ssim": 0.9603,
+          "mae": 3.208
+        },
+        "native": {
+          "identical": false,
+          "psnr_db": 28.35,
+          "ssim": 0.9603,
+          "mae": 3.208
+        }
+      }
+    }
+  },
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "base": "e00e2913174665177f863c7320ecff189dcf756e",
+  "comfyui": "0.48.0",
+  "comfyui_revision": "96489a738aa2b10cf8505d63348543d5d9e0595a",
+  "weight_sha256": {
+    "model_index.json": "51a76cb1cf3ed37423a1128c79c22faee8e6fbe7f5aaeb737f0a258930dbaac0",
+    "text_encoder/model-00001-of-00002.safetensors": "8c0506e7f4936fa7e26183a4fd8da4e2bdbc5990ba64ae441f965d51228f36ea",
+    "text_encoder/model-00002-of-00002.safetensors": "82f2bd839378541b0557bfabaf37c7d3d637071fdcb73302dedd7cf61162ce07",
+    "transformer/diffusion_pytorch_model.safetensors": "9f29f9edcfdae452a653ffb51a534ca4decd389952c225724ff3b94042612a6e",
+    "vae/diffusion_pytorch_model.safetensors": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+  },
+  "offline_timings": {
+    "ray-bf16-teapot": {
+      "wall": 42.27,
+      "inference": 0.36,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "ray-int8-teapot": {
+      "wall": 59.14,
+      "inference": 0.28,
+      "size": [
+        512,
+        512
+      ],
+      "bf16_vs_w8a8_psnr": 46.12,
+      "bf16_vs_w8a8_ssim": 0.996
+    },
+    "native-bf16-teapot": {
+      "wall": 28.75,
+      "inference": 0.36,
+      "size": [
+        512,
+        512
+      ],
+      "rgb_identical_to_ray": true
+    },
+    "native-int8-teapot": {
+      "wall": 32.3,
+      "inference": 0.28,
+      "size": [
+        512,
+        512
+      ],
+      "rgb_identical_to_ray": true
+    },
+    "ray-bf16-pair": {
+      "wall": 46.12,
+      "inference": 0.77,
+      "size": [
+        640,
+        640
+      ]
+    },
+    "ray-int8-pair": {
+      "wall": 46.02,
+      "inference": 0.64,
+      "size": [
+        640,
+        640
+      ],
+      "bf16_vs_w8a8_psnr": 28.35,
+      "bf16_vs_w8a8_ssim": 0.9603
+    },
+    "native-bf16-pair": {
+      "wall": 29.7,
+      "inference": 0.78,
+      "size": [
+        640,
+        640
+      ],
+      "rgb_identical_to_ray": true
+    },
+    "native-int8-pair": {
+      "wall": 28.75,
+      "inference": 0.63,
+      "size": [
+        640,
+        640
+      ],
+      "rgb_identical_to_ray": true
+    }
+  },
+  "image_metadata": "ComfyUI prompt metadata removed with decoded RGB preserved",
+  "quantized_linears": {
+    "replaced": 100,
+    "retained_floating_point": 9,
+    "comfyui_quantization_events": 1,
+    "http_quantization_events": 1
+  },
+  "decoded_rgb_sha256": {
+    "comfy-bf16-pair.png": "f143f511bd495869884ec094901227371dd97b888a3cbe188958c63a918f0e84",
+    "comfy-bf16-teapot.png": "1255afb34172152f88a3ee625150c43bd1693d14734cefd62a66d22c5708bc9a",
+    "comfy-bf16-valley.png": "596b121f89ea263ee11141bf719e8035622fa1c2776a92c2eee4600130609c98",
+    "comfy-int8-pair.png": "00d2f6aa000a8948a0f60fd01c6b57e446569a3c398105fcd504577a7d3f133b",
+    "comfy-int8-teapot.png": "6d851cfa99d8ec4587b0762b5b1af66962bde88e98d599f6cabe3550612d7c28",
+    "comfy-int8-valley.png": "8bdadaeb5940ecf3c766f3305a8207a04491db283bbe01998e704018a2f836ca",
+    "control-bf16-changed-0.png": "0bd2d91f07aa0f0c28f45310b26a3cf353b059c6bdab9fbb7fe71a232ba0bd8c",
+    "control-bf16-changed-1.png": "ac948f9f17013e383f6cbed3ec6eb620aae434f754e3c765c1fa1de9035bbcd9",
+    "control-int8-changed-0.png": "1810a1285ccbcfbd90da80b96646876c3825b9fc4d036faa9627b0444b807d04",
+    "control-int8-changed-1.png": "dfce674117835df38a76b3526356b84c57556cb4b15a016ff613d64a330ad4ed",
+    "native-bf16-pair.png": "f143f511bd495869884ec094901227371dd97b888a3cbe188958c63a918f0e84",
+    "native-bf16-teapot.png": "1255afb34172152f88a3ee625150c43bd1693d14734cefd62a66d22c5708bc9a",
+    "native-int8-pair.png": "00d2f6aa000a8948a0f60fd01c6b57e446569a3c398105fcd504577a7d3f133b",
+    "native-int8-teapot.png": "6d851cfa99d8ec4587b0762b5b1af66962bde88e98d599f6cabe3550612d7c28",
+    "pair-bf16.png": "f143f511bd495869884ec094901227371dd97b888a3cbe188958c63a918f0e84",
+    "pair-int8.png": "00d2f6aa000a8948a0f60fd01c6b57e446569a3c398105fcd504577a7d3f133b",
+    "ray-bf16-pair.png": "f143f511bd495869884ec094901227371dd97b888a3cbe188958c63a918f0e84",
+    "ray-bf16-teapot.png": "1255afb34172152f88a3ee625150c43bd1693d14734cefd62a66d22c5708bc9a",
+    "ray-int8-pair.png": "00d2f6aa000a8948a0f60fd01c6b57e446569a3c398105fcd504577a7d3f133b",
+    "ray-int8-teapot.png": "6d851cfa99d8ec4587b0762b5b1af66962bde88e98d599f6cabe3550612d7c28",
+    "teapot-bf16.png": "1255afb34172152f88a3ee625150c43bd1693d14734cefd62a66d22c5708bc9a",
+    "teapot-int8.png": "6d851cfa99d8ec4587b0762b5b1af66962bde88e98d599f6cabe3550612d7c28",
+    "valley-bf16.png": "596b121f89ea263ee11141bf719e8035622fa1c2776a92c2eee4600130609c98",
+    "valley-int8.png": "8bdadaeb5940ecf3c766f3305a8207a04491db283bbe01998e704018a2f836ca"
+  }
+}
